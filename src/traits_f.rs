@@ -7,59 +7,31 @@ use crate::JustString;
 
 impl<'a> From<&'a JustString<'_>> for Cow<'a, str> {
     fn from(value: &'a JustString<'_>) -> Self {
-        match value {
-            JustString::RefStr(s) => Cow::Borrowed(s),
-            JustString::CowStr(s) => s.clone(),
-            JustString::RefString(s) => Cow::Borrowed(s),
-            JustString::String(s) => Cow::Borrowed(s),
-        }
+        value.deref().into()
     }
 }
 
-// So sad I cannot do this.
-// impl<A: From<String>> From<JustString<'_>> for A
-
 impl From<JustString<'_>> for Arc<str> {
     fn from(value: JustString<'_>) -> Self {
-        match value {
-            JustString::RefStr(s) => s.into(),
-            JustString::CowStr(s) => s.into(),
-            JustString::RefString(s) => s.deref().into(),
-            JustString::String(s) => s.into(),
-        }
+        value.deref().into()
     }
 }
 
 impl From<JustString<'_>> for Box<dyn Error + '_> {
     fn from(value: JustString<'_>) -> Self {
-        match value {
-            JustString::RefStr(s) => s.into(),
-            JustString::CowStr(s) => s.into(),
-            JustString::RefString(s) => s.deref().into(),
-            JustString::String(s) => s.into(),
-        }
+        value.deref().into()
     }
 }
 
 impl From<JustString<'_>> for Box<dyn Error + Send + Sync + '_> {
     fn from(value: JustString<'_>) -> Self {
-        match value {
-            JustString::RefStr(s) => s.into(),
-            JustString::CowStr(s) => s.into(),
-            JustString::RefString(s) => s.deref().into(),
-            JustString::String(s) => s.into(),
-        }
+        value.deref().into()
     }
 }
 
 impl From<JustString<'_>> for Box<str> {
     fn from(value: JustString<'_>) -> Self {
-        match value {
-            JustString::RefStr(s) => s.into(),
-            JustString::CowStr(s) => s.into(),
-            JustString::RefString(s) => s.deref().into(),
-            JustString::String(s) => s.into(),
-        }
+        value.deref().into()
     }
 }
 
@@ -76,45 +48,25 @@ impl<'a> From<JustString<'a>> for Cow<'a, str> {
 
 impl From<JustString<'_>> for OsString {
     fn from(value: JustString<'_>) -> Self {
-        match value {
-            JustString::RefStr(s) => s.into(),
-            JustString::CowStr(s) => String::from(s).into(),
-            JustString::RefString(s) => s.deref().into(),
-            JustString::String(s) => s.into(),
-        }
+        value.deref().into()
     }
 }
 
 impl From<JustString<'_>> for PathBuf {
     fn from(value: JustString<'_>) -> Self {
-        match value {
-            JustString::RefStr(s) => s.into(),
-            JustString::CowStr(s) => String::from(s).into(),
-            JustString::RefString(s) => s.deref().into(),
-            JustString::String(s) => s.into(),
-        }
+        value.deref().into()
     }
 }
 
 impl From<JustString<'_>> for Rc<str> {
     fn from(value: JustString<'_>) -> Self {
-        match value {
-            JustString::RefStr(s) => s.into(),
-            JustString::CowStr(s) => s.into(),
-            JustString::RefString(s) => s.deref().into(),
-            JustString::String(s) => s.into(),
-        }
+        value.deref().into()
     }
 }
 
 impl From<JustString<'_>> for Vec<u8> {
     fn from(value: JustString<'_>) -> Self {
-        match value {
-            JustString::RefStr(s) => s.into(),
-            JustString::CowStr(s) => String::from(s).into(),
-            JustString::RefString(s) => s.deref().into(),
-            JustString::String(s) => s.into(),
-        }
+        value.deref().into()
     }
 }
 

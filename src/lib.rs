@@ -30,7 +30,8 @@ use serde::Serialize;
 #[serde(untagged)]
 pub enum JustString<'a> {
     RefStr(&'a str),
-    CowStr(Cow<'a, str>), // Do I need this? And maybe `Box<str>`?
+    CowStr(Cow<'a, str>),
+    // BoxStr(Box<str>),
     RefString(&'a String),
     String(String),
 }
