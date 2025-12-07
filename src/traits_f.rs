@@ -42,6 +42,7 @@ impl<'a> From<JustString<'a>> for Cow<'a, str> {
             JustString::CowStr(s) => s,
             JustString::RefString(s) => s.deref().into(),
             JustString::String(s) => s.into(),
+            JustString::BoxStr(s) => s.to_string().into(),
         }
     }
 }

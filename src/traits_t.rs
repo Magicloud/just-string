@@ -2,6 +2,7 @@ use std::{
     ffi::{CString, IntoStringError},
     io,
     net::{SocketAddr, ToSocketAddrs},
+    ops::Deref,
     result::Result,
     string::FromUtf8Error,
     vec::IntoIter,
@@ -13,12 +14,7 @@ impl ToSocketAddrs for JustString<'_> {
     type Iter = IntoIter<SocketAddr>;
 
     fn to_socket_addrs(&self) -> io::Result<Self::Iter> {
-        match self {
-            Self::RefStr(s) => s.to_socket_addrs(),
-            Self::CowStr(s) => s.to_socket_addrs(),
-            Self::RefString(s) => s.to_socket_addrs(),
-            Self::String(s) => s.to_socket_addrs(),
-        }
+        self.deref().to_socket_addrs()
     }
 }
 

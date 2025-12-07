@@ -11,6 +11,7 @@ impl<'x> Add<&'x str> for JustString<'x> {
             Self::RefString(s) => Self::String(s.clone() + rhs),
             Self::CowStr(s) => Self::CowStr(s + rhs),
             Self::String(s) => Self::String(s + rhs),
+            Self::BoxStr(s) => Self::BoxStr((s.to_string() + rhs).into_boxed_str()),
         }
     }
 }
