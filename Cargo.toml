@@ -3,11 +3,11 @@ name = "just-string"
 version = "2025.12.5"
 edition = "2024"
 description = "Container for various kinds of strings"
-license = "None"
-repository = "https://github.com/Magicloud/just_string"
+license = "Apache-2.0"
+repository = "https://github.com/Magicloud/just-string"
 readme = "README.md"
 keywords = ["String", "str"]
-categories = ["language"]
+categories = ["data-structures", "rust-patterns"]
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }

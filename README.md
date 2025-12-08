@@ -1,5 +1,8 @@
 # Just String
 
+[![crates](https://img.shields.io/crates/v/just-string)](https://crates.io/crates/just-string)
+[![docs](https://img.shields.io/docsrs/just-string/latest)](https://docs.rs/https://img.shields.io/docsrs/just-string/latest)
+
 This is a container to hold various kinds of strings in Rust, for user who does not care about the (performance) differences in his case.
 
 And trying to be transparent, which means user does not have to extract the string out to use them.
