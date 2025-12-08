@@ -9,6 +9,7 @@
 #![allow(clippy::future_not_send)]
 #![allow(clippy::multiple_crate_versions)]
 #![allow(clippy::wildcard_dependencies)]
+#![doc = include_str!("../README.md")]
 
 mod impls;
 mod traits_a;

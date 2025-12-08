@@ -1,6 +1,6 @@
 [package]
 name = "just-string"
-version = "2025.12.5"
+version = "2025.12.8"
 edition = "2024"
 description = "Container for various kinds of strings"
 license = "Apache-2.0"
